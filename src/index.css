@@ -1,0 +1,87 @@
+@import "tailwindcss";
+
+
+@layer base {
+  body {
+    @apply bg-gray-900 text-gray-100;
+  }
+}
+
+@layer components {
+  .gradient-bg {
+    @apply bg-gradient-to-r from-blue-900 via-purple-900 to-gray-900;
+  }
+
+  .gradient-text {
+    @apply bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent;
+  }
+
+  .card-hover {
+    @apply transition-all duration-300 hover:scale-105 hover:shadow-2xl;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 5px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-zinc-900;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-gradient-to-b from-blue-500/70 to-purple-600/70 rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-gradient-to-b from-blue-400 to-purple-500;
+}
+
+* {
+  scroll-behavior: smooth;
+}
+
+
+/* .hero {
+  padding-top: 2rem;
+} */
+
+@media screen and (max-width: 768px) {
+  .hero {
+    padding-top: 7rem;
+  }
+}
+
+
+/* Mobile form optimizations */
+@media (max-width: 767px) {
+  /* Better form input tap targets */
+  input, select, textarea {
+    min-height: 44px; /* Apple's recommended minimum */
+  }
+  
+  /* Mobile button optimizations */
+  button {
+    min-height: 44px;
+  }
+  
+  /* Prevent zoom on input focus */
+  input[type="text"],
+  input[type="email"],
+  textarea {
+    font-size: 16px; /* Prevents iOS zoom */
+  }
+  
+  /* Better select dropdown */
+  select {
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%2360a5fa' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e");
+    background-position: right 0.5rem center;
+    background-repeat: no-repeat;
+    background-size: 1.5em 1.5em;
+    padding-right: 2.5rem;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+  }
+}
